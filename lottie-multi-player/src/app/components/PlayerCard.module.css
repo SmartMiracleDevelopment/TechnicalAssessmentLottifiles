@@ -1,0 +1,303 @@
+/**
+ * Player Card Styles
+ */
+
+.card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-primary);
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.statusBadge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statusBadge.idle {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+
+.statusBadge.loading {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.statusBadge.ready,
+.statusBadge.paused {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+.statusBadge.playing {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.statusBadge.error {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.playerWrapper {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: #f8fafc;
+  background-image: 
+    linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+    linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+.playerContainer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playerContainer canvas,
+.playerContainer svg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+.loadingOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorContainer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #fef2f2;
+  text-align: center;
+}
+
+.errorIcon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.errorText {
+  color: #dc2626;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 200px;
+}
+
+.timeDisplay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 16px 0;
+  font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  font-size: 13px;
+}
+
+.currentTime {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.timeSeparator {
+  color: var(--text-secondary);
+}
+
+.duration {
+  color: var(--text-secondary);
+}
+
+.seekRow {
+  padding: 8px 16px;
+}
+
+.seekSlider {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  background: var(--border);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.seekSlider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.seekSlider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.seekSlider:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-primary);
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 6px;
+}
+
+.controlButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.controlButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.controlButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.playButton:hover:not(:disabled) {
+  background-color: #22c55e;
+  color: white;
+}
+
+.pauseButton:hover:not(:disabled) {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.stopButton:hover:not(:disabled) {
+  background-color: #ef4444;
+  color: white;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.settingsGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.speedSelect {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.speedSelect:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.speedSelect:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.loopLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.loopCheckbox {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+

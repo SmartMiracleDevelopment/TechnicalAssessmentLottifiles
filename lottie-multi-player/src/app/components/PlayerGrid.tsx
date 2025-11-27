@@ -1,77 +1,35 @@
-/**
- * Player Grid Component
- * 
- * Renders a responsive 2x2 grid of PlayerCard components.
- * Each card displays one animation player implementation.
- * 
- * This component is responsible for:
- * - Creating player machine actors for each player type
- * - Mapping player configs to PlayerCard components
- * - Managing the tick loop for time updates during playback
- */
-
 import { memo, useEffect, useRef, useCallback } from "react";
 import type { ActorRefFrom } from "xstate";
 import type { playerMachine } from "../machines/playerMachine";
 import { PlayerCard } from "./PlayerCard";
-import { PLAYER_CONFIGS, type PlayerId, type PlayerAdapter } from "../types";
-import { createLottieWebPlayerAdapter } from "../players/lottieWebPlayer";
-import { createDotLottiePlayerAdapter } from "../players/dotLottiePlayer";
-import { createSkottiePlayerAdapter } from "../players/skottiePlayer";
-import styles from "./PlayerGrid.module.css";
+import { PLAYER_CONFIGS, type PlayerId } from "../types";
+import { getAdapterFactory } from "../helpers";
 
 interface PlayerGridProps {
-  /** Map of player actors keyed by player ID */
   playerActors: Map<PlayerId, ActorRefFrom<typeof playerMachine>>;
 }
 
 /**
- * Factory function mapping for creating adapters based on implementation type.
+ * Player Grid Component
+ * Renders a 2x2 responsive grid of PlayerCard components.
  */
-function getAdapterFactory(implementation: string): () => PlayerAdapter {
-  switch (implementation) {
-    case "dotlottie-web":
-      return createDotLottiePlayerAdapter;
-    case "skottie":
-      return createSkottiePlayerAdapter;
-    case "lottie-web":
-    default:
-      return createLottieWebPlayerAdapter;
-  }
-}
-
-export const PlayerGrid = memo(function PlayerGrid({
-  playerActors,
-}: PlayerGridProps) {
-  // Ref for the animation frame ID
+export const PlayerGrid = memo(function PlayerGrid({ playerActors }: PlayerGridProps) {
   const tickFrameRef = useRef<number | null>(null);
 
-  /**
-   * Tick loop that sends TICK events to all playing actors.
-   * Uses requestAnimationFrame for smooth time updates.
-   * 
-   * Performance optimization: Only sends TICK to actors that are
-   * in the "playing" state, as determined by checking their state.
-   */
+  //synhronize the playback of all players
   const tick = useCallback(() => {
     playerActors.forEach((actor) => {
-      // Check if the actor is in playing state before sending TICK
       const snapshot = actor.getSnapshot();
       if (snapshot.matches({ ready: "playing" })) {
         actor.send({ type: "TICK" });
       }
     });
-
     tickFrameRef.current = requestAnimationFrame(tick);
   }, [playerActors]);
 
-  /**
-   * Start the tick loop when component mounts.
-   * Stop when component unmounts.
-   */
+  //start the playback of all players
   useEffect(() => {
     tickFrameRef.current = requestAnimationFrame(tick);
-
     return () => {
       if (tickFrameRef.current !== null) {
         cancelAnimationFrame(tickFrameRef.current);
@@ -80,16 +38,19 @@ export const PlayerGrid = memo(function PlayerGrid({
     };
   }, [tick]);
 
+  //render the player cards
   return (
-    <div className={styles.grid}>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {PLAYER_CONFIGS.map((config) => {
         const actor = playerActors.get(config.id);
-        
+
         if (!actor) {
-          // Render placeholder if actor not ready yet
           return (
-            <div key={config.id} className={styles.placeholder}>
-              <span>Initializing {config.label}...</span>
+            <div
+              key={config.id}
+              className="bg-white border border-dashed border-slate-300 rounded-2xl aspect-video flex items-center justify-center text-slate-400 text-sm"
+            >
+              Initializing {config.label}...
             </div>
           );
         }
@@ -106,4 +67,3 @@ export const PlayerGrid = memo(function PlayerGrid({
     </div>
   );
 });
-
